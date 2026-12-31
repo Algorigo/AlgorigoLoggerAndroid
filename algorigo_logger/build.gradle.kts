@@ -8,7 +8,7 @@ plugins {
     id("org.jreleaser") version "1.25.0"
 }
 
-val versionStr = "1.2.6"
+val versionStr = "1.2.7"
 
 fun String.runCommand(workingDir: File = file("./")): String {
     val parts = this.split("\\s".toRegex())
@@ -183,9 +183,9 @@ kotlin {
 
 dependencies {
 
-    implementation("androidx.core:core-ktx:1.9.0")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation(kotlin("reflect"))
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
@@ -201,5 +201,5 @@ dependencies {
     implementation("com.amazonaws:aws-android-sdk-s3:2.81.1")
     implementation("com.amazonaws:aws-android-sdk-logs:2.81.1")
 
-    implementation("com.datadoghq:dd-sdk-android-logs:3.12.1")
+    implementation("com.datadoghq:dd-sdk-android-logs:3.18.0")
 }

@@ -210,9 +210,12 @@ class CloudWatchHandler(
         }
 
     private fun logGroupExists(logGroupName: String) = Single.fromCallable {
-        val result =
-            client.describeLogGroups(DescribeLogGroupsRequest().withLogGroupNamePrefix(logGroupName))
-        result.logGroups.isNotEmpty()
+        cloudWatchNameExists(logGroupName) { cursor ->
+            val response = client.describeLogGroups(
+                DescribeLogGroupsRequest().withLogGroupNamePrefix(logGroupName).withNextToken(cursor)
+            )
+            response.logGroups.map { it.logGroupName } to response.nextToken
+        }
     }
         .subscribeOn(Schedulers.io())
 
@@ -237,12 +240,13 @@ class CloudWatchHandler(
         }
 
     private fun logStreamExists(logGroupName: String, logStreamName: String) = Single.fromCallable {
-        val result =
-            client.describeLogStreams(
+        cloudWatchNameExists(logStreamName) { cursor ->
+            val response = client.describeLogStreams(
                 DescribeLogStreamsRequest().withLogGroupName(logGroupName)
-                    .withLogStreamNamePrefix(logStreamName)
+                    .withLogStreamNamePrefix(logStreamName).withNextToken(cursor)
             )
-        result.logStreams.isNotEmpty()
+            response.logStreams.map { it.logStreamName } to response.nextToken
+        }
     }
         .subscribeOn(Schedulers.io())
 
@@ -340,5 +344,21 @@ class CloudWatchHandler(
     override fun close() {
         initDisposable?.dispose()
         logUploadStream?.close()
+    }
+}
+
+// CloudWatch filters by prefix, which may return other destinations.
+internal fun cloudWatchNameExists(
+    expected: String,
+    page: (String?) -> Pair<List<String>, String?>
+): Boolean {
+    var cursor: String? = null
+    val seen = mutableSetOf<String>()
+    while (true) {
+        val (names, next) = page(cursor)
+        if (expected in names) return true
+        if (next == null) return false
+        check(seen.add(next)) { "Repeated CloudWatch pagination token" }
+        cursor = next
     }
 }
