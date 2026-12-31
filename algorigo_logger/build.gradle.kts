@@ -8,7 +8,7 @@ plugins {
     id("org.jreleaser") version "1.25.0"
 }
 
-val versionStr = "1.2.6"
+val versionStr = "1.2.7"
 
 fun String.runCommand(workingDir: File = file("./")): String {
     val parts = this.split("\\s".toRegex())

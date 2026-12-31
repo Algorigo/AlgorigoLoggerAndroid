@@ -12,7 +12,7 @@
 
 ```kotlin
 dependencies {
-    implementation("com.algorigo.library:algorigo-logger:1.2.6")
+    implementation("com.algorigo.library:algorigo-logger:1.2.7")
     implementation(kotlin("reflect"))                                   // 항상 필요 (Tag 이름을 리플렉션으로 만듭니다)
 
     // RotatingFileHandler, CloudWatchHandler 를 쓸 때
@@ -23,7 +23,7 @@ dependencies {
     implementation("com.amazonaws:aws-android-sdk-cognito:2.20.1")    // Cognito identity pool 자격 증명
 
     // DataDogHandler 를 쓸 때
-    implementation("com.datadoghq:dd-sdk-android-logs:3.12.1")
+    implementation("com.datadoghq:dd-sdk-android-logs:3.18.0")
 }
 ```
 
